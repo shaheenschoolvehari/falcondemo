@@ -1,0 +1,179 @@
+/* Falcon Swift — hero slider background fix */
+.slider-one__bg {
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slider-one__bg img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  z-index: 0;
+}
+
+.slider-one__bg::before {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.slider-one__shape {
+  z-index: 2;
+}
+
+.slider-one__layer {
+  z-index: 4;
+}
+
+.slider-one .owl-item.active .slider-one__bg,
+.slider-one .owl-item.active .slider-one__shape,
+.slider-one .owl-item.active .slider-one__layer,
+.slider-one .owl-item.active .slider-one__title,
+.slider-one .owl-item.active .slider-one__text,
+.slider-one .owl-item.active .slider-one__btn {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.slider-one .owl-item.active .slider-one__bg {
+  transform: translate3d(0, 0, 0) scaleX(1);
+}
+
+.slider-one .owl-item.active .slider-one__shape {
+  transform: translate3d(0, 0, 0);
+}
+
+.slider-one .owl-item.active .slider-one__layer {
+  transform: translate3d(0, 0, 0) scaleY(1);
+}
+
+/* Slide 2: keep template blue frame (padding-left + panel bg); slight crop nudge for face */
+.slider-one__layer:has(.slider-one__layer-img--robot) {
+  background-color: var(--lotech-base, #4946ec);
+  padding-left: 29px;
+}
+
+.slider-one__layer img.slider-one__layer-img--robot {
+  object-fit: cover;
+  object-position: 62% center;
+}
+
+.slider-one__layer img.slider-one__layer-img--slide-one {
+  object-fit: cover;
+  object-position: 42% center;
+}
+
+/* About section — lock photo ratio; avoid tall-column zoom that crops the team */
+.about-three .about-three__image img {
+  min-height: 0;
+  height: auto;
+  width: 100%;
+  aspect-ratio: 1000 / 615;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+@media (min-width: 1200px) {
+  .about-three .col-xl-5 .lotech-stretch-element-inside-column {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Digital Transformation card — 256×328 wedge; keep card layout, frame face in clip-path */
+.service-four__item__image--digital-transformation {
+  background-size: cover;
+  background-position: 56% 32%;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 1399px) {
+  .service-four__item__image--digital-transformation {
+    background-position: 54% 30%;
+  }
+}
+
+@media (max-width: 1199px) {
+  .service-four__item__image--digital-transformation {
+    background-position: 52% 28%;
+  }
+}
+
+/* Managed IT Services card — same 256×328 wedge; frame senior professional face */
+.service-four__item__image--managed-it {
+  background-size: cover;
+  background-position: 55% 30%;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 1399px) {
+  .service-four__item__image--managed-it {
+    background-position: 53% 28%;
+  }
+}
+
+@media (max-width: 1199px) {
+  .service-four__item__image--managed-it {
+    background-position: 52% 26%;
+  }
+}
+
+/* IT Consulting card — 256×328 wedge; frame face in diagonal clip */
+.service-four__item__image--it-consulting {
+  background-size: cover;
+  background-position: 54% 28%;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 1399px) {
+  .service-four__item__image--it-consulting {
+    background-position: 52% 26%;
+  }
+}
+
+@media (max-width: 1199px) {
+  .service-four__item__image--it-consulting {
+    background-position: 50% 24%;
+  }
+}
+
+/* Why Choose Us — full-width wedge fill; light zoom so no side letterboxing */
+.why-choose-two .why-choose-two__image {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.why-choose-two .why-choose-two__image img {
+  display: block;
+  width: 100%;
+  min-height: 0 !important;
+  height: auto;
+  aspect-ratio: 945 / 680;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+@media (min-width: 992px) {
+  .why-choose-two .col-lg-6 .lotech-stretch-element-inside-column {
+    display: flex;
+    align-items: center;
+  }
+
+  .why-choose-two .why-choose-two__image {
+    width: 100%;
+  }
+
+  .why-choose-two .why-choose-two__image img {
+    min-height: 480px;
+    max-height: 600px;
+    width: 100%;
+    object-fit: cover;
+  }
+}

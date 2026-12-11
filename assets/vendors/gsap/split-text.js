@@ -78,7 +78,7 @@
             m = w("paddingTop", y) + w("paddingBottom", y),
             N = w("paddingLeft", y) + w("paddingRight", y),
             L = w("fontSize", y) * (e.lineThreshold || .2),
-            W = y.textAlign,
+            W = y.textalign,
             H = [],
             O = [],
             V = [],

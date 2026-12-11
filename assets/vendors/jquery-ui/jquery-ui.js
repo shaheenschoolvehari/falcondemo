@@ -11939,7 +11939,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 		valueTotal = this._valueMax() - this._valueMin();
 		valueMouse = this._valueMin() + percentMouse * valueTotal;
 
-		return this._trimAlignValue( valueMouse );
+		return this._trimalignValue( valueMouse );
 	},
 
 	_start: function( event, index ) {
@@ -12029,7 +12029,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 
 	value: function( newValue ) {
 		if ( arguments.length ) {
-			this.options.value = this._trimAlignValue( newValue );
+			this.options.value = this._trimalignValue( newValue );
 			this._refreshValue();
 			this._change( null, 0 );
 			return;
@@ -12044,7 +12044,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 			i;
 
 		if ( arguments.length > 1 ) {
-			this.options.values[ index ] = this._trimAlignValue( newValue );
+			this.options.values[ index ] = this._trimalignValue( newValue );
 			this._refreshValue();
 			this._change( null, index );
 			return;
@@ -12055,7 +12055,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 				vals = this.options.values;
 				newValues = arguments[ 0 ];
 				for ( i = 0; i < vals.length; i += 1 ) {
-					vals[ i ] = this._trimAlignValue( newValues[ i ] );
+					vals[ i ] = this._trimalignValue( newValues[ i ] );
 					this._change( null, i );
 				}
 				this._refreshValue();
@@ -12140,7 +12140,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 	// _value() returns value trimmed by min and max, aligned by step
 	_value: function() {
 		var val = this.options.value;
-		val = this._trimAlignValue( val );
+		val = this._trimalignValue( val );
 
 		return val;
 	},
@@ -12155,7 +12155,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 
 		if ( arguments.length ) {
 			val = this.options.values[ index ];
-			val = this._trimAlignValue( val );
+			val = this._trimalignValue( val );
 
 			return val;
 		} else if ( this.options.values && this.options.values.length ) {
@@ -12163,7 +12163,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 			// this copy gets trimmed by min and max and then returned
 			vals = this.options.values.slice();
 			for ( i = 0; i < vals.length; i += 1) {
-				vals[ i ] = this._trimAlignValue( vals[ i ] );
+				vals[ i ] = this._trimalignValue( vals[ i ] );
 			}
 
 			return vals;
@@ -12173,7 +12173,7 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 	},
 
 	// returns the step-aligned value that val is closest to, between (inclusive) min and max
-	_trimAlignValue: function( val ) {
+	_trimalignValue: function( val ) {
 		if ( val <= this._valueMin() ) {
 			return this._valueMin();
 		}
@@ -12322,12 +12322,12 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 					newVal = this._valueMax();
 					break;
 				case $.ui.keyCode.PAGE_UP:
-					newVal = this._trimAlignValue(
+					newVal = this._trimalignValue(
 						curVal + ( ( this._valueMax() - this._valueMin() ) / this.numPages )
 					);
 					break;
 				case $.ui.keyCode.PAGE_DOWN:
-					newVal = this._trimAlignValue(
+					newVal = this._trimalignValue(
 						curVal - ( (this._valueMax() - this._valueMin()) / this.numPages ) );
 					break;
 				case $.ui.keyCode.UP:
@@ -12335,14 +12335,14 @@ var slider = $.widget( "ui.slider", $.ui.mouse, {
 					if ( curVal === this._valueMax() ) {
 						return;
 					}
-					newVal = this._trimAlignValue( curVal + step );
+					newVal = this._trimalignValue( curVal + step );
 					break;
 				case $.ui.keyCode.DOWN:
 				case $.ui.keyCode.LEFT:
 					if ( curVal === this._valueMin() ) {
 						return;
 					}
-					newVal = this._trimAlignValue( curVal - step );
+					newVal = this._trimalignValue( curVal - step );
 					break;
 			}
 

@@ -154,26 +154,26 @@
 
     // Image reveal animation
     function revealAnimation(selector, axis, percent, scale) {
-        gsap.utils.toArray(selector).forEach(function (revealItem) {
-            // Check if the revealItem contains an image
-            var image = revealItem.querySelector("img");
+        gsap.utils.toArray(selector).forEach(function (revealitem) {
+            // Check if the revealitem contains an image
+            var image = revealitem.querySelector("img");
             if (!image) {
-                console.warn("No image found in", revealItem);
+                console.warn("No image found in", revealitem);
                 return;
             }
 
             var tl = gsap.timeline({
                 scrollTrigger: {
-                    trigger: revealItem,
+                    trigger: revealitem,
                     toggleActions: "play none none reverse",
                 },
             });
 
             // Set initial state
-            tl.set(revealItem, {
+            tl.set(revealitem, {
                     autoAlpha: 1
                 })
-                .from(revealItem, {
+                .from(revealitem, {
                     duration: 1.5, // Specify duration directly
                     [axis + "Percent"]: -percent, // Use axis + "Percent" for dynamic property names
                     ease: "power2.out", // Use string for ease function
