@@ -78,14 +78,14 @@
   display: none !important;
 }
 
-/* About section — lock photo ratio; avoid tall-column zoom that crops the team */
+/* About section — lock 945x580 original ratio without cropping edges */
 .about-three .about-three__image img {
   min-height: 0;
   height: auto;
   width: 100%;
-  aspect-ratio: 1000 / 615;
+  aspect-ratio: 945 / 580;
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: center center;
 }
 
 @media (min-width: 1200px) {
@@ -95,60 +95,215 @@
   }
 }
 
-/* Digital Transformation card — 256×328 wedge; keep card layout, frame face in clip-path */
-.service-four__item__image--digital-transformation {
-  background-size: cover;
-  background-position: 56% 32%;
+/*--------------------------------------------------------------
+# Feature Section (ported from codeenter FeatureOne)
+--------------------------------------------------------------*/
+.feature-one {
+  --tolak-base: #3d72fc;
+  --tolak-gray: #ecf2fc;
+  --tolak-white: #ffffff;
+  --tolak-black: #051d1f;
+  --tolak-text: #636363;
+  position: relative;
+  z-index: 3;
+  background-color: var(--tolak-white, #fff);
+  padding: 95px 0 30px;
+  counter-reset: count;
+}
+
+@media (max-width: 767px) {
+  .feature-one {
+    padding: 55px 0 15px;
+  }
+}
+
+.feature-one .sec-title {
+  padding-bottom: 56px;
+}
+
+@media (max-width: 767px) {
+  .feature-one .sec-title {
+    padding-bottom: 42px;
+  }
+}
+
+.feature-one .sec-title__tagline {
+  margin: 0 0 12px;
+  font-family: var(--lotech-font, "DM Sans", sans-serif);
+  color: var(--tolak-base, #3d72fc);
+  font-size: 16px;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 0.9;
+  display: inline-block;
+}
+
+@media (min-width: 1200px) {
+  .feature-one .sec-title__tagline {
+    font-size: 18px;
+  }
+}
+
+.feature-one .sec-title__tagline__left {
+  position: relative;
+  bottom: 5px;
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background-color: var(--tolak-base, #3d72fc);
+  margin-right: 10px;
+}
+
+.feature-one .sec-title__tagline__right {
+  position: relative;
+  bottom: 5px;
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background-color: var(--tolak-base, #3d72fc);
+  margin-left: 10px;
+}
+
+.feature-one .sec-title__title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 40px;
+  font-weight: 700;
+  color: var(--tolak-black, #051d1f);
+  text-transform: none;
+}
+
+@media (min-width: 768px) {
+  .feature-one .sec-title__title {
+    font-size: 40px;
+    line-height: 50px;
+  }
+}
+
+.feature-one__item {
+  position: relative;
+  counter-increment: count;
+  margin-top: 15px;
+}
+
+.feature-one__item:hover .feature-one__item__icon {
+  color: var(--tolak-white, #fff);
+}
+
+.feature-one__item:hover .feature-one__item__icon span {
+  transform: scale(0.9);
+}
+
+.feature-one__item:hover .feature-one__item__icon::before {
+  width: 100%;
+  height: 100%;
+  border-width: 0;
+  background-color: var(--tolak-base, #3d72fc);
+}
+
+.feature-one__item__number {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -45px;
+  margin: auto;
+  font-size: 60px;
+  font-weight: 700;
+  display: block;
+  color: var(--tolak-gray, #ecf2fc);
+  line-height: 1;
+}
+
+.feature-one__item__number::after {
+  content: counters(count, ".", decimal-leading-zero);
+  position: relative;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-one__item__icon {
+  width: 206px;
+  height: 155px;
+  background-color: var(--tolak-gray, #ecf2fc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  color: var(--tolak-base, #3d72fc);
+  position: relative;
+  margin: 0 auto;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 283 300"><path d="M60.53 122L60.53 109C60.53 109 60.53 104 66.54 101L133.54 61C133.54 61 140.54 58.4 146.54 61L218.55 102C218.55 102 223.15 105 222.55 111L222.55 189C222.55 189 221.35 195.4 216.55 198L147.54 239C147.54 239 146.14 241.6 135.54 240L63.53 198C63.53 198 60.93 196.6 60.53 189L60.53 122Z"></path></svg>');
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 283 300"><path d="M60.53 122L60.53 109C60.53 109 60.53 104 66.54 101L133.54 61C133.54 61 140.54 58.4 146.54 61L218.55 102C218.55 102 223.15 105 222.55 111L222.55 189C222.55 189 221.35 195.4 216.55 198L147.54 239C147.54 239 146.14 241.6 135.54 240L63.53 198C63.53 198 60.93 196.6 60.53 189L60.53 122Z"></path></svg>');
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center center;
+  mask-position: center center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  transition: color 500ms ease;
+}
+
+.feature-one__item__icon::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  margin: auto;
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 0 0;
+  border-color: var(--tolak-base, #3d72fc) transparent transparent transparent;
+  transition: 700ms all ease;
+}
+
+.feature-one__item__icon span {
+  position: relative;
+  z-index: 2;
+  transform: scale(1);
+  transition: 500ms ease;
+}
+
+.feature-one__item__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tolak-black, #051d1f);
+  margin: 10px 0 9px;
+}
+
+.feature-one__item__text {
+  color: var(--tolak-text, #636363);
+  line-height: 24px;
+  margin: 0 0 25px;
+}
+
+.feature-one__item__arrow {
+  position: absolute;
+  right: -60px;
+  top: 70px;
+  width: 96px;
+  height: 29px;
+  background-position: center center;
   background-repeat: no-repeat;
 }
 
-@media (max-width: 1399px) {
-  .service-four__item__image--digital-transformation {
-    background-position: 54% 30%;
+@media (max-width: 767px) {
+  .feature-one__item__arrow {
+    display: none;
   }
 }
 
-@media (max-width: 1199px) {
-  .service-four__item__image--digital-transformation {
-    background-position: 52% 28%;
-  }
-}
-
-/* Managed IT Services card — same 256×328 wedge; frame senior professional face */
-.service-four__item__image--managed-it {
-  background-size: cover;
-  background-position: 55% 30%;
-  background-repeat: no-repeat;
-}
-
-@media (max-width: 1399px) {
-  .service-four__item__image--managed-it {
-    background-position: 53% 28%;
-  }
-}
-
-@media (max-width: 1199px) {
-  .service-four__item__image--managed-it {
-    background-position: 52% 26%;
-  }
-}
-
-/* IT Consulting card — 256×328 wedge; frame face in diagonal clip */
-.service-four__item__image--it-consulting {
-  background-size: cover;
-  background-position: 54% 28%;
-  background-repeat: no-repeat;
-}
-
-@media (max-width: 1399px) {
-  .service-four__item__image--it-consulting {
-    background-position: 52% 26%;
-  }
-}
-
-@media (max-width: 1199px) {
-  .service-four__item__image--it-consulting {
-    background-position: 50% 24%;
+@media (min-width: 768px) and (max-width: 1199px) {
+  .feature-one__item__arrow--sm-hide {
+    display: none;
   }
 }
 
@@ -185,4 +340,150 @@
     width: 100%;
     object-fit: cover;
   }
+}
+
+/*--------------------------------------------------------------
+# FAQ Accordion (ported from codeenter FunFactOne)
+--------------------------------------------------------------*/
+.testimonials-three--faq {
+  padding: 110px 0 25px;
+}
+
+@media (max-width: 767px) {
+  .testimonials-three--faq {
+    padding: 75px 0 20px;
+  }
+}
+
+.testimonials-three--faq .testimonials-three__image {
+  margin-top: 0;
+}
+
+@media (max-width: 991px) {
+  .testimonials-three--faq .testimonials-three__image {
+    margin: 45px 0 0;
+  }
+}
+
+.funfact-one__accordion {
+  --tolak-base: #3d72fc;
+  --tolak-white: #ffffff;
+  --tolak-text: #636363;
+  --tolak-border-color: #dddddd;
+  border: 1px solid var(--tolak-border-color, #dddddd);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.funfact-one__accordion .accordion-item {
+  background-color: var(--tolak-white, #fff);
+  transition: all 500ms ease;
+  color: inherit;
+  border: none;
+}
+
+.funfact-one__accordion .accordion-item + .accordion-item {
+  border-top: 1px solid var(--tolak-border-color, #dddddd);
+}
+
+.funfact-one__accordion .accordion-header {
+  margin: 0;
+}
+
+.funfact-one__accordion .accordion-header button {
+  padding: 29px 30px;
+  padding-right: 55px;
+  transition: all 500ms ease;
+  cursor: pointer;
+  background-color: transparent;
+  text-align: left;
+  width: 100%;
+  box-shadow: none;
+}
+
+.funfact-one__accordion .accordion-button {
+  font-weight: 500;
+  color: var(--tolak-text, #636363);
+  font-family: var(--lotech-font, "DM Sans", sans-serif);
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0;
+  transition: all 500ms ease;
+  position: relative;
+}
+
+.funfact-one__accordion .accordion-button i {
+  display: inline-block;
+  font-size: 20px;
+  color: var(--tolak-base, #3d72fc);
+  margin-right: 14px;
+  position: relative;
+  top: 1px;
+  flex-shrink: 0;
+  transition: all 500ms ease;
+}
+
+.funfact-one__accordion .accordion-button::after {
+  display: none;
+}
+
+.funfact-one__accordion .accrodion-title__icon {
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  transform: translateY(-50%);
+}
+
+.funfact-one__accordion .accrodion-title__icon::before {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 20px;
+  color: var(--tolak-base, #3d72fc);
+  content: "\ea86";
+  font-family: IcoFont !important;
+  transform: translate(-50%, -50%);
+  transition: all 500ms ease;
+}
+
+.funfact-one__accordion .accordion-button:not(.collapsed) {
+  border-color: var(--tolak-base, #3d72fc) !important;
+  background-color: var(--tolak-base, #3d72fc) !important;
+  color: var(--tolak-white, #fff);
+  box-shadow: none;
+}
+
+.funfact-one__accordion .accordion-button:not(.collapsed) i {
+  color: var(--tolak-white, #fff);
+}
+
+.funfact-one__accordion .accordion-button:not(.collapsed) .accrodion-title__icon::before {
+  color: var(--tolak-white, #fff);
+  content: "\ea89";
+}
+
+.funfact-one__accordion .accordion-body {
+  padding: 0;
+}
+
+.funfact-one__accordion .accordion-body .inner {
+  padding: 23px 30px 27px;
+}
+
+.funfact-one__accordion .accordion-body p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 26px;
+  letter-spacing: 0.034px;
+  color: var(--tolak-text, #636363);
+}
+
+.funfact-one__accordion .accordion-button:focus {
+  outline: none;
+  box-shadow: none;
+  border: none;
 }
