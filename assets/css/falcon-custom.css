@@ -61,7 +61,7 @@
 
 .slider-one__layer img.slider-one__layer-img--robot {
   object-fit: cover;
-  object-position: 62% center;
+  object-position: center center;
 }
 
 .slider-one__layer img.slider-one__layer-img--slide-one {
