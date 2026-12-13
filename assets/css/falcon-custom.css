@@ -69,6 +69,15 @@
   object-position: center center;
 }
 
+.slider-one__layer img.slider-one__layer-img--slide-three {
+  object-fit: cover;
+  object-position: 58% center;
+}
+
+.slider-one__carousel.owl-carousel .owl-nav {
+  display: none !important;
+}
+
 /* About section — lock photo ratio; avoid tall-column zoom that crops the team */
 .about-three .about-three__image img {
   min-height: 0;
