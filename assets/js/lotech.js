@@ -456,6 +456,22 @@
   }
 
   function thmOwlInit() {
+    // Ensure seamless loop wrap-around without reverse transition jump
+    if (
+      $.fn.owlCarousel &&
+      $.fn.owlCarousel.Constructor &&
+      !$.fn.owlCarousel.Constructor.prototype._falconResetPatched
+    ) {
+      let origReset = $.fn.owlCarousel.Constructor.prototype.reset;
+      $.fn.owlCarousel.Constructor.prototype.reset = function (pos) {
+        origReset.call(this, pos);
+        if (this.$stage && this.$stage.length) {
+          void this.$stage[0].offsetWidth;
+        }
+      };
+      $.fn.owlCarousel.Constructor.prototype._falconResetPatched = true;
+    }
+
     // owl slider
     let lotechowlCarousel = $(".lotech-owl__carousel");
     if (lotechowlCarousel.length) {

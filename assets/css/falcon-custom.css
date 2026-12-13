@@ -487,3 +487,87 @@
   box-shadow: none;
   border: none;
 }
+
+/*--------------------------------------------------------------
+# Tech Stack Sliding Text (seamless 50% marquee for long lists)
+--------------------------------------------------------------*/
+.slide-text__one {
+  overflow: hidden;
+}
+
+.slide-text__one__list {
+  width: max-content;
+  justify-content: flex-start;
+  animation: falcon-marquee-left 48s linear infinite;
+}
+
+.slide-text__two__list {
+  width: max-content;
+  justify-content: flex-start;
+  animation: falcon-marquee-right 48s linear infinite;
+}
+
+@media (max-width: 767px) {
+  .slide-text__one__list {
+    animation: falcon-marquee-left 28s linear infinite;
+  }
+
+  .slide-text__two__list {
+    animation: falcon-marquee-right 28s linear infinite;
+  }
+}
+
+.slide-text__one__list li,
+.slide-text__two__list li {
+  flex-shrink: 0;
+}
+
+@keyframes falcon-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes falcon-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/*--------------------------------------------------------------
+# Our Team Carousel (uniform 1:1 circular framing, original card size)
+--------------------------------------------------------------*/
+.team-three__carousel .team-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #f3f5fa;
+  border: 1px solid rgba(14, 15, 17, 0.06);
+}
+
+.team-three__carousel .team-card__image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 36px rgba(14, 15, 17, 0.09);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.team-three__carousel .team-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.team-three__carousel + .team-three__btn {
+  margin-top: 38px;
+}
