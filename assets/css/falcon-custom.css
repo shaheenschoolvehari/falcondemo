@@ -1,3 +1,27 @@
+/*--------------------------------------------------------------
+# Code Enter Theme Color Scheme (global :root overrides)
+--------------------------------------------------------------*/
+:root {
+  --lotech-text: #636363;
+  --lotech-text-rgb: 99, 99, 99;
+  --lotech-text-dark: #222222;
+  --lotech-text-dark-rgb: 34, 34, 34;
+  --lotech-base: #3d72fc;
+  --lotech-base-rgb: 61, 114, 252;
+  --lotech-gray: #ecf2fc;
+  --lotech-gray-rgb: 236, 242, 252;
+  --lotech-white: #ffffff;
+  --lotech-white-rgb: 255, 255, 255;
+  --lotech-black: #051d1f;
+  --lotech-black-rgb: 5, 29, 31;
+  --lotech-black2: #222222;
+  --lotech-black2-rgb: 34, 34, 34;
+  --lotech-black3: #1b272a;
+  --lotech-black3-rgb: 27, 39, 42;
+  --lotech-border-color: #dddddd;
+  --lotech-border-color-rgb: 221, 221, 221;
+}
+
 /* Falcon Swift — hero slider background fix */
 .slider-one__bg {
   z-index: 0;
@@ -55,7 +79,7 @@
 
 /* Slide 2: keep template blue frame (padding-left + panel bg); slight crop nudge for face */
 .slider-one__layer:has(.slider-one__layer-img--robot) {
-  background-color: var(--lotech-base, #4946ec);
+  background-color: var(--lotech-base, #3d72fc);
   padding-left: 29px;
 }
 
@@ -321,7 +345,7 @@
   height: auto;
   aspect-ratio: 945 / 680;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: center 48%;
 }
 
 @media (min-width: 992px) {
@@ -546,8 +570,8 @@
 .team-three__carousel .team-card__image {
   width: 100%;
   aspect-ratio: 1 / 1;
-  background-color: #f3f5fa;
-  border: 1px solid rgba(14, 15, 17, 0.06);
+  background-color: var(--lotech-gray, #ecf2fc);
+  border: 1px solid rgba(5, 29, 31, 0.06);
 }
 
 .team-three__carousel .team-card__image::before {
@@ -555,7 +579,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 36px rgba(14, 15, 17, 0.09);
+  box-shadow: inset 0 0 36px rgba(5, 29, 31, 0.09);
   pointer-events: none;
   z-index: 1;
 }
@@ -570,4 +594,319 @@
 
 .team-three__carousel + .team-three__btn {
   margin-top: 38px;
+}
+
+/*--------------------------------------------------------------
+# Subpage Header Offset Fix & Team Page Uniform Portraits
+--------------------------------------------------------------*/
+.page-header--inner {
+  top: 0;
+  margin-bottom: 0;
+  padding-top: 120px;
+  padding-bottom: 125px;
+}
+
+@media (max-width: 991px) {
+  .page-header--inner {
+    top: 0;
+    margin-bottom: 0;
+    padding-top: 95px;
+    padding-bottom: 100px;
+  }
+}
+
+@media (max-width: 430px) {
+  .page-header--inner {
+    top: 0;
+    margin-bottom: 0;
+    padding-top: 80px;
+    padding-bottom: 85px;
+  }
+}
+
+.team-one .team-card__image,
+.team-details__image {
+  background-color: var(--lotech-gray, #ecf2fc);
+}
+
+.team-one .team-card__image {
+  aspect-ratio: 1 / 1;
+}
+
+.team-one .team-card__image img,
+.team-details__image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.why-choose-one.section-space-top {
+  padding-top: 120px;
+}
+
+@media (max-width: 767px) {
+  .why-choose-one.section-space-top {
+    padding-top: 80px;
+  }
+}
+
+/* Code Enter CtaTwo Banner */
+@keyframes ceMessageMove {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25%,
+  75% {
+    transform: translateX(5px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+.ce-cta-two {
+  position: relative;
+  background-color: #ffffff;
+  padding-top: 20px;
+  padding-bottom: 120px;
+  margin-bottom: 0;
+  z-index: 2;
+}
+
+.ce-cta-two + .main-footer-three {
+  padding-top: 117px;
+}
+
+@media (max-width: 767px) {
+  .ce-cta-two {
+    padding-top: 0;
+    padding-bottom: 80px;
+    margin-bottom: 0;
+  }
+
+  .ce-cta-two + .main-footer-three {
+    padding-top: 80px;
+  }
+}
+
+.ce-cta-two__bg {
+  position: relative;
+  background-color: #051d1f;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-radius: 10px;
+  padding: 9px;
+}
+
+@media (max-width: 991px) {
+  .ce-cta-two__bg {
+    background-position: left;
+  }
+}
+
+@media (min-width: 992px) {
+  .ce-cta-two__bg {
+    background-size: 100% 100%;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .ce-cta-two__image {
+    left: -20px;
+    max-width: 245px;
+  }
+  .ce-cta-two__call-text {
+    right: 20px;
+  }
+}
+
+.ce-cta-two__info {
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 300px;
+  padding: 34px 20px 29px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 991px) {
+  .ce-cta-two__info {
+    margin: 0 auto;
+  }
+}
+
+.ce-cta-two__info::after {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  content: "";
+  width: 100%;
+  height: 86%;
+  background-color: #ffffff;
+  border-radius: 10px;
+  clip-path: polygon(0 38%, 100% 0, 100% 100%, 0% 100%);
+  z-index: -1;
+}
+
+.ce-cta-two__info__icon {
+  width: 83px;
+  height: 83px;
+  background-color: #3d72fc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  color: #ffffff;
+  margin: 0 auto;
+}
+
+.ce-cta-two__info__title {
+  margin: 20px 0 10px;
+  color: #222222;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ce-cta-two__info__text {
+  font-size: 17px;
+  line-height: 26px;
+  color: #222222;
+  margin: 0;
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.ce-cta-two__info__text a {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(to right, currentcolor 0%, currentcolor 100%) 0px 95%/0px 1px no-repeat;
+  transition: all 500ms ease;
+}
+
+.ce-cta-two__info__text a:hover {
+  background-size: 100% 1px;
+  color: #3d72fc;
+}
+
+.ce-cta-two__content {
+  position: relative;
+  padding: 49px 0;
+}
+
+@media (max-width: 991px) {
+  .ce-cta-two__content {
+    text-align: center;
+    padding: 36px 15px 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ce-cta-two__content {
+    padding: 40px 10px 30px;
+  }
+}
+
+.ce-cta-two__content__title {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.ce-cta-two__content__title a {
+  color: #3d72fc;
+  text-decoration: underline;
+}
+
+.ce-cta-two__content__title a:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.ce-cta-two__content__text {
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 28px;
+  margin: 0 0 14px;
+}
+
+.ce-cta-two__content__rm {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3d72fc;
+  line-height: 1;
+  letter-spacing: 0.24px;
+  text-decoration: none;
+  background: linear-gradient(to right, currentcolor 0%, currentcolor 100%) 0px 95%/0px 1px no-repeat;
+  transition: all 500ms ease;
+}
+
+.ce-cta-two__content__rm:hover {
+  background-size: 100% 1px;
+  color: #3d72fc;
+}
+
+.ce-cta-two__content__rm span {
+  line-height: inherit;
+  margin-left: 6px;
+  position: relative;
+  top: 1px;
+  display: inline-block;
+}
+
+.ce-cta-two__image {
+  position: absolute;
+  left: -35px;
+  bottom: -10px;
+  animation: ceMessageMove 3s linear 0s infinite;
+}
+
+.ce-cta-two__image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 991px) {
+  .ce-cta-two__image {
+    display: none;
+  }
+}
+
+.ce-cta-two__call-text {
+  position: absolute;
+  right: 56px;
+  top: 22%;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  background-color: #3d72fc;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  border-radius: 50px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 27px 4px;
+  transition: all 300ms ease;
+}
+
+@media (max-width: 991px) {
+  .ce-cta-two__call-text {
+    display: none;
+  }
+}
+
+.ce-cta-two__call-text:hover {
+  background-color: #ffffff;
+  color: #051d1f;
 }

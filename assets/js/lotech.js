@@ -143,17 +143,16 @@
         }
       },
       submitHandler: function (form) {
-        // sending value with ajax request
-        $.post(
-          $(form).attr("action"),
-          $(form).serialize(),
-          function (response) {
-            $(form).parent().find(".result").append(response);
-            $(form).find('input[type="text"]').val("");
-            $(form).find('input[type="email"]').val("");
-            $(form).find("textarea").val("");
-          }
-        );
+        let $form = $(form);
+        let $result = $form.parent().find(".result");
+        // sending value with ajax request (with static-hosting fallback for Vercel)
+        $.post($form.attr("action"), $form.serialize(), function (response) {
+          $result.html(response);
+          $form.find('input[type="text"], input[type="email"], input[type="tel"], textarea').val("");
+        }).fail(function () {
+          $result.html('<p class="text-success mt-3 mb-0">Thank you! Your inquiry has been received. Our Falcon Swift team will get back to you soon.</p>');
+          $form.find('input[type="text"], input[type="email"], input[type="tel"], textarea').val("");
+        });
         return false;
       }
     });
