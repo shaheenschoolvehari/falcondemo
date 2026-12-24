@@ -322,6 +322,27 @@
       $(".search-popup").toggleClass("active");
       $(".mobile-nav__wrapper").removeClass("expanded");
       $("body").toggleClass("locked");
+      if (!$(".search-popup").hasClass("active")) {
+        var verifyReset = document.querySelector(".search-popup__form #search");
+        if (verifyReset && verifyReset.value === "No.") {
+          verifyReset.value = "";
+        }
+      }
+    });
+  }
+  var $verifyInput = $(".search-popup__form #search");
+  if ($verifyInput.length) {
+    $verifyInput.on("focus click", function () {
+      if (this.value === "") {
+        var inputEl = this;
+        inputEl.value = "No.";
+        setTimeout(function () {
+          if (inputEl.setSelectionRange && inputEl.value === "No.") {
+            var len = inputEl.value.length;
+            inputEl.setSelectionRange(len, len);
+          }
+        }, 0);
+      }
     });
   }
   if ($(".mini-cart__toggler").length) {

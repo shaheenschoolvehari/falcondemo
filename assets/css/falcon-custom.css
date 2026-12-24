@@ -599,28 +599,91 @@
 /*--------------------------------------------------------------
 # Subpage Header Offset Fix & Team Page Uniform Portraits
 --------------------------------------------------------------*/
+/* Subpage Header Offset Fix, Inner Hero Banner & Team Page Uniform Portraits */
 .page-header--inner {
+  position: relative;
   top: 0;
   margin-bottom: 0;
-  padding-top: 120px;
-  padding-bottom: 125px;
+  padding-top: 240px;
+  padding-bottom: 92px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #051d1f 0%, #09253f 55%, #163d86 100%);
+  border-bottom: 3px solid rgba(61, 114, 252, 0.5);
 }
 
-@media (max-width: 991px) {
+.page-header--inner:not(.page-header--has-bg-img) .page-header__bg {
+  background-image:
+    radial-gradient(circle at 82% 55%, rgba(61, 114, 252, 0.35) 0%, rgba(61, 114, 252, 0) 48%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) !important;
+  background-size: auto, 44px 44px, 44px 44px !important;
+  background-position: center center !important;
+}
+
+.page-header--inner .page-header__bg::after {
+  background: linear-gradient(90deg, rgba(5, 29, 31, 0.65) 0%, rgba(5, 29, 31, 0.25) 60%, rgba(61, 114, 252, 0.12) 100%);
+}
+
+.page-header--inner .page-header__title {
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.page-header--inner .lotech-breadcrumb li {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.page-header--inner .lotech-breadcrumb li:not(:first-child) span {
+  color: #dbe6ff;
+}
+
+.page-header--inner .lotech-breadcrumb li a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 1199px) {
   .page-header--inner {
-    top: 0;
-    margin-bottom: 0;
-    padding-top: 95px;
-    padding-bottom: 100px;
+    padding-top: 162px;
+    padding-bottom: 72px;
+  }
+
+  .page-header--inner .page-header__title {
+    font-size: 46px;
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 767px) {
   .page-header--inner {
-    top: 0;
-    margin-bottom: 0;
-    padding-top: 80px;
-    padding-bottom: 85px;
+    padding-top: 138px;
+    padding-bottom: 58px;
+  }
+
+  .page-header--inner .page-header__title {
+    font-size: 36px;
+  }
+
+  .page-header--inner .lotech-breadcrumb li {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .main-header--three .main-menu {
+    margin-left: 32px;
+  }
+}
+
+/* Remove leftover 317px footer top gap meant for removed contact-two overlap */
+.main-footer-three {
+  padding-top: 100px;
+}
+
+@media (max-width: 767px) {
+  .main-footer-three {
+    padding-top: 72px;
   }
 }
 
@@ -909,4 +972,149 @@
 .ce-cta-two__call-text:hover {
   background-color: #ffffff;
   color: #051d1f;
+}
+
+/* Header Get Verified Button */
+.main-header__btn > span {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.falcon-verify-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Simple clean logos (no glow) across header, footer, sidebar, and loader */
+.preloader__image,
+.falcon-brand__img,
+.falcon-brand--footer .falcon-brand__img,
+.falcon-brand--compact .falcon-brand__img {
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.falcon-brand__text {
+  text-shadow: none !important;
+}
+
+/* Header logo and text sized to fit the blue header area cleanly */
+.main-header--three .falcon-brand {
+  gap: 10px;
+}
+
+.main-header--three .falcon-brand__img {
+  height: 68px;
+  width: auto;
+}
+
+.main-header--three .falcon-brand__text {
+  font-size: 24px;
+}
+
+@media (max-width: 1399px) {
+  .main-header--three .falcon-brand {
+    gap: 9px;
+  }
+
+  .main-header--three .falcon-brand__img {
+    height: 58px;
+  }
+
+  .main-header--three .falcon-brand__text {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .main-header--three .falcon-brand {
+    gap: 8px;
+  }
+
+  .main-header--three .falcon-brand__img {
+    height: 52px;
+  }
+
+  .main-header--three .falcon-brand__text {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 767px) {
+  .main-header--three .falcon-brand {
+    gap: 7px;
+  }
+
+  .main-header--three .falcon-brand__img {
+    height: 44px;
+  }
+
+  .main-header--three .falcon-brand__text {
+    font-size: 16px;
+  }
+}
+
+/* Custom background image banner with Falcon Swift blue shade overlay */
+.page-header--inner.page-header--has-bg-img {
+  background-color: #051d1f;
+  padding-top: 150px;
+  padding-bottom: 0;
+}
+
+.page-header--inner.page-header--has-bg-img .page-header__bg {
+  top: 150px;
+  background-size: 100% auto !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+}
+
+.page-header--inner.page-header--has-bg-img > .container {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vw / 3.84);
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.page-header--inner.page-header--has-bg-img .page-header__bg::after {
+  background: linear-gradient(90deg, rgba(5, 29, 31, 0.88) 0%, rgba(9, 37, 63, 0.70) 52%, rgba(22, 61, 134, 0.52) 100%);
+}
+
+@media (max-width: 1199px) {
+  .page-header--inner.page-header--has-bg-img {
+    padding-top: 86px;
+  }
+
+  .page-header--inner.page-header--has-bg-img .page-header__bg {
+    top: 86px;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  .page-header--inner.page-header--has-bg-img > .container {
+    min-height: max(250px, calc(100vw / 3.84));
+  }
+}
+
+@media (max-width: 767px) {
+  .page-header--inner.page-header--has-bg-img {
+    padding-top: 80px;
+  }
+
+  .page-header--inner.page-header--has-bg-img .page-header__bg {
+    top: 80px;
+    background-position: right center !important;
+  }
+
+  .page-header--inner.page-header--has-bg-img > .container {
+    min-height: 210px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
 }
