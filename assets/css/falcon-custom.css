@@ -1122,7 +1122,7 @@
 /* Trusted By — 3-row alternating monochrome logo marquee (no hover / no zoom) */
 .client-carousel.trusted-by {
   background-color: #ffffff;
-  padding: 75px 0 95px;
+  padding: 90px 0 110px;
   overflow: hidden;
 }
 
@@ -1149,7 +1149,7 @@
 .trusted-by__rows {
   display: flex;
   flex-direction: column;
-  gap: 68px;
+  gap: 92px;
   width: 100%;
   overflow: hidden;
 }
@@ -1167,19 +1167,19 @@
 }
 
 .trusted-by__track--left {
-  animation: falconMarqueeLeft 75s linear infinite;
+  animation: falconMarqueeLeft 42s linear infinite;
 }
 
 .trusted-by__track--right {
-  animation: falconMarqueeRight 75s linear infinite;
+  animation: falconMarqueeRight 42s linear infinite;
 }
 
 .trusted-by__group {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 72px;
-  padding-right: 72px;
+  gap: 105px;
+  padding-right: 105px;
 }
 
 .trusted-by__item {
@@ -1223,7 +1223,7 @@
 
 @media (max-width: 767px) {
   .client-carousel.trusted-by {
-    padding: 55px 0 70px;
+    padding: 65px 0 80px;
   }
 
   .client-carousel.trusted-by .client-carousel__title {
@@ -1239,12 +1239,12 @@
   }
 
   .trusted-by__rows {
-    gap: 44px;
+    gap: 60px;
   }
 
   .trusted-by__group {
-    gap: 44px;
-    padding-right: 44px;
+    gap: 64px;
+    padding-right: 64px;
   }
 
   .trusted-by__item {
