@@ -881,6 +881,32 @@
 
     //AOS
     AOS.init();
+
+    // Ensure #footer-contact links (same-page and cross-page) scroll cleanly with ScrollSmoother
+    function scrollToHashEl(el) {
+      if (window.ScrollSmoother && ScrollSmoother.get()) {
+        ScrollSmoother.get().scrollTo(el, true);
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    if (window.location.hash) {
+      var hashTarget = document.querySelector(window.location.hash);
+      if (hashTarget) {
+        setTimeout(function () {
+          scrollToHashEl(hashTarget);
+        }, 250);
+      }
+    }
+
+    $(document).on("click", 'a[href="#footer-contact"]', function (e) {
+      var footerTarget = document.getElementById("footer-contact");
+      if (footerTarget) {
+        e.preventDefault();
+        scrollToHashEl(footerTarget);
+      }
+    });
   });
 
   $(window).on("scroll", function () {
