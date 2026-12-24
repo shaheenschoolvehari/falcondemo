@@ -1256,3 +1256,32 @@
     max-width: 175px;
   }
 }
+
+
+/* Equal-height service cards across homepage, services, and about pages */
+.service-three__item,
+.service-two__item,
+.service-one__item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-three__item__btn,
+.service-one__item__btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.service-two__item__icon {
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  .service-three__item__title,
+  .service-two__item__title,
+  .service-one__item__title {
+    line-height: 1.2;
+    min-height: 2.4em;
+  }
+}
