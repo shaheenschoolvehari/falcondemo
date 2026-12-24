@@ -1118,3 +1118,141 @@
     padding-bottom: 28px;
   }
 }
+
+/* Trusted By — 3-row alternating monochrome logo marquee (no hover / no zoom) */
+.client-carousel.trusted-by {
+  background-color: #ffffff;
+  padding: 75px 0 95px;
+  overflow: hidden;
+}
+
+.client-carousel.trusted-by .client-carousel__title {
+  margin-bottom: 56px;
+}
+
+.trusted-by__header {
+  padding-bottom: 54px;
+}
+
+.trusted-by__header .sec-title__title span {
+  color: #3d72fc;
+}
+
+.trusted-by__subtitle {
+  margin: 12px auto 0;
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #636363;
+}
+
+.trusted-by__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 68px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.trusted-by__row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.trusted-by__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.trusted-by__track--left {
+  animation: falconMarqueeLeft 75s linear infinite;
+}
+
+.trusted-by__track--right {
+  animation: falconMarqueeRight 75s linear infinite;
+}
+
+.trusted-by__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 72px;
+  padding-right: 72px;
+}
+
+.trusted-by__item {
+  flex: 0 0 auto;
+  height: 112px;
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trusted-by__item img {
+  height: 100%;
+  width: auto;
+  max-width: 260px;
+  display: block;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.15);
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes falconMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes falconMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .client-carousel.trusted-by {
+    padding: 55px 0 70px;
+  }
+
+  .client-carousel.trusted-by .client-carousel__title {
+    margin-bottom: 38px;
+  }
+
+  .trusted-by__header {
+    padding-bottom: 36px;
+  }
+
+  .trusted-by__subtitle {
+    font-size: 14px;
+  }
+
+  .trusted-by__rows {
+    gap: 44px;
+  }
+
+  .trusted-by__group {
+    gap: 44px;
+    padding-right: 44px;
+  }
+
+  .trusted-by__item {
+    height: 76px;
+    width: auto;
+  }
+
+  .trusted-by__item img {
+    max-width: 175px;
+  }
+}
